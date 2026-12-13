@@ -35,15 +35,15 @@ public class Banca {
 	}
 	public void aggiungiContoWeb(Persona per) {
 		Conto cnt=new ContoWeb(per);
-		generaIban();
+		cnt.setIban(generaIban());
 		arrayConti.add(cnt);
 	}
-	public void eliminaConto(Persona carrierCodiceFiscale) throws CredenzialiSbagliateException {
+	public void eliminaConto(String iban) throws CredenzialiSbagliateException {
 		Iterator<Conto> i=arrayConti.iterator();
 		boolean flag = false;
 		while(i.hasNext()) {
 			Conto c=i.next();
-			if(c.getPer().getCf().equals(carrierCodiceFiscale.getCf())){
+			if(c.getIban().equals(iban)){
 				i.remove();
 				flag=true;
 			}

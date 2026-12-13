@@ -2,9 +2,8 @@ package Controller;
 import java.awt.event.ActionEvent;
 
 import java.awt.event.ActionListener;
-
-import Model.Persona;
 import Model.eccezioni.CredenzialiSbagliateException;
+import Model.Persona;
 import View.FinestraPrincipale;
 import Model.Banca;
 public class VController {
@@ -39,7 +38,29 @@ public class VController {
 				view.mostraMessaggio("Il conto web è stato salvato con successo.\n");			
 			}
 		});
+		
 		this.view.addListenerRimuoviConto(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent a) {
+				view.mostraPanel("EtichettaRimuoviContoPanel");
+			}
+		});
+		
+		this.view.addListenerInviaRimuoviConto(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent a) {
+				try {
+				model.eliminaConto(view.getCampoIbanRimuoviConto());
+				view.pulisciCampoRimuoviConto();
+				view.mostraMessaggio("Conto rimosso correttamente.\n");
+				}catch(CredenzialiSbagliateException e) {
+					view.mostraMessaggio("Non esiste un conto con l'Iban inserito nel nostro registro.\n");
+					
+				}
+				
+			}
+		});
+		/*this.view.addListenerRimuoviConto(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent a) {
 				try {
@@ -51,7 +72,7 @@ public class VController {
 				}
 			}
 		});
-	
+	*/
 		this.view.addListenerRegistro(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent a) {
@@ -67,8 +88,16 @@ public class VController {
 				
 			}
 		});
+		
+		this.view.addListenerIndietroRimuoviConto(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent a) {
+				view.mostraPanel("EtichettaPanelIniziale");
+			}
+		});
 
 	}
+	
 
 	
 	private Persona estraiPersonaDaView() {

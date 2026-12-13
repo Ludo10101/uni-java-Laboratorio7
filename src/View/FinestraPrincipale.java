@@ -28,6 +28,7 @@ public class FinestraPrincipale extends JFrame {
     
     
     private RegistroPanel registroPanel;
+    private RimuoviContoPanel rimuoviContoPanel;
 
     private CardLayout layout;
 
@@ -84,6 +85,9 @@ public class FinestraPrincipale extends JFrame {
         add(panelIniziale, "EtichettaPanelIniziale");
         registroPanel=new RegistroPanel();
         add(registroPanel,"EtichettaRegistroPanel");
+        rimuoviContoPanel=new RimuoviContoPanel();
+        add(rimuoviContoPanel,"EtichettaRimuoviContoPanel");
+        
     }
 
     // --- GETTER PER I DATI INSERITI (Chiamati dal Controller) ---
@@ -150,6 +154,18 @@ public class FinestraPrincipale extends JFrame {
     }
     public void addListenerIndietroRegistro(ActionListener l) {
     	registroPanel.addListenerIndietro(l);
+    }
+    public void pulisciCampoRimuoviConto() {
+    	rimuoviContoPanel.pulisciCampo();
+    }
+    public void addListenerInviaRimuoviConto(ActionListener l) {
+    	rimuoviContoPanel.addListenerInvia(l);
+    }
+    public void addListenerIndietroRimuoviConto(ActionListener l) {
+    	rimuoviContoPanel.addListenerIndietro(l);
+    }
+    public String getCampoIbanRimuoviConto() {
+    	return rimuoviContoPanel.getCampoIban().getText();
     }
     
 }
