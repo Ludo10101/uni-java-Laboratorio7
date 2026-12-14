@@ -1,4 +1,5 @@
 package Model;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -7,36 +8,74 @@ import Model.conti.ContoCorrente;
 import Model.conti.ContoDeposito;
 import Model.conti.ContoWeb;
 import Model.eccezioni.CredenzialiSbagliateException;
+import Persistence.IContiDAO;
 public class Banca {
 	private String nome;
 	private String radiceIban;
 	private ArrayList<Conto> arrayConti;
+	private int progressivoIban;
+	private IContiDAO contiDAO;
 
 	
-	public Banca(String nome, String radiceIban, ArrayList<Conto> arrayConti ) {
+	public Banca(String nome, String radiceIban, IContiDAO contiDAO ) {
 		this.nome=nome;
 		this.radiceIban=radiceIban;
-		this.arrayConti=arrayConti;
+		progressivoIban=0;
+		this.contiDAO=contiDAO;
+		try {
+			arrayConti= contiDAO.recuperaContiDaPersistenza();
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 	
 	public String generaIban() {
-		return this.radiceIban+arrayConti.size();
+		progressivoIban++;
+		return this.radiceIban+(progressivoIban-1);
+		
 	}
+	public int getProgressivoIban() {
+		return progressivoIban;
+	}
+
+	public void setProgressivoIban(int progressivoIban) {
+		this.progressivoIban = progressivoIban;
+	}
+
 	//Voglio che il conto sia legato alla banca, cioè ogni conto di una stessa banca deve avere la stessa radice di iban
-	public void aggiungiContoCorrente (Persona per) {
-		Conto cnt=new ContoCorrente(per);
-		cnt.setIban(generaIban());
+	public Conto aggiungiContoCorrente (Persona per) {
+		Conto cnt=new ContoCorrente(generaIban(),per);
 		arrayConti.add(cnt);
+		try {
+			contiDAO.salvaSingoloConto(cnt);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return cnt;
 	}
-	public void aggiungiContoDeposito(Persona per) {
-		Conto cnt=new ContoDeposito(per);
-		cnt.setIban(generaIban());
+	public Conto aggiungiContoDeposito(Persona per) {
+		Conto cnt=new ContoDeposito(generaIban(),per);
 		arrayConti.add(cnt);
+		try {
+			contiDAO.salvaSingoloConto(cnt);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return cnt;
 	}
-	public void aggiungiContoWeb(Persona per) {
-		Conto cnt=new ContoWeb(per);
-		cnt.setIban(generaIban());
+	public Conto aggiungiContoWeb(Persona per) {
+		Conto cnt=new ContoWeb(generaIban(),per);
 		arrayConti.add(cnt);
+		try {
+			contiDAO.salvaSingoloConto(cnt);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return cnt;
 	}
 	public void eliminaConto(String iban) throws CredenzialiSbagliateException {
 		Iterator<Conto> i=arrayConti.iterator();
@@ -49,6 +88,7 @@ public class Banca {
 			}
 		}
 		if(flag==false) throw new CredenzialiSbagliateException();
+		contiDAO.eliminaConto(iban);
 	}
 	
 	public List<Object[]> getParametriConti(){

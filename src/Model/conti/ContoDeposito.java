@@ -1,15 +1,22 @@
 package Model.conti;
 
 
+import java.util.ArrayList;
+
+import Model.Accountable;
 import Model.Conto;
 import Model.Persona;
 import Model.eccezioni.PrelevaContoDepositoException;
 
 public class ContoDeposito extends Conto{
 	
-	public ContoDeposito( Persona per) {
-		super(per);
-		super.setTipoConto("Conto Deposito");
+	public ContoDeposito( String iban, Persona per) {
+		super(iban,per);
+		super.setTipoConto("ContoDeposito");
+	}
+	public ContoDeposito(String iban,Persona per,double saldo, ArrayList<Accountable> arrayAccount) {
+		super(iban, per,saldo,arrayAccount);
+		super.setTipoConto("ContoDeposito");
 	}
 	
 	public void operazione(String causale, double soldi) {

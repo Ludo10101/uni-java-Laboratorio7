@@ -7,14 +7,24 @@ public abstract class Conto {
 	
 	protected String iban;
 	protected Persona per;
-	protected double saldo=0;
+	protected double saldo;
 	private ArrayList<Accountable> arrayAccount;
 	private String tipoConto;
 	
-	public Conto( Persona per) {
+	public Conto( String iban,Persona per) {
 		this.per=per;
 		arrayAccount= new ArrayList<Accountable>();
+		saldo=0;
+		this.iban=iban;
 	}
+	//Costruttore per istanziare un conto con un saldo e gli accountable non di default
+	public Conto( String iban,Persona per,double saldo, ArrayList<Accountable> arrayAccount) {
+		this.per=per;
+		this.saldo=saldo;
+		this.iban=iban;
+		this.arrayAccount=arrayAccount;
+	}
+	
 
 	public void aggiungiAccountable(Accountable acnt) {
 		arrayAccount.add(acnt);

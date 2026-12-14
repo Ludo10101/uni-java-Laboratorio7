@@ -1,6 +1,7 @@
 package Model.conti;
 import Model.eccezioni.CredenzialiSbagliateException;
 
+import java.util.ArrayList;
 
 import Model.Accountable;
 import Model.Conto;
@@ -15,10 +16,14 @@ public class ContoWeb extends Conto{
 	private boolean passwordCambiata;
 	
 
-	public ContoWeb(Persona per) {
-		super( per);
+	public ContoWeb(String iban,Persona per) {
+		super( iban,per);
 		per.setPassword("ChangeMe");
-		super.setTipoConto("Conto Web");
+		super.setTipoConto("ContoWeb");
+	}
+	public ContoWeb(String iban,Persona per,double saldo, ArrayList<Accountable> arrayAccount) {
+		super(iban, per,saldo,arrayAccount);
+		super.setTipoConto("ContoWeb");
 	}
 	public void logIn(String username, String password) {
 		if(!(per.getUsername().equals(username) && per.getPassword().equals(password))) {

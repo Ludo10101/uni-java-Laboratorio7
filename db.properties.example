@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/banca_db
+db.user=INSERISCI_UTENTE
+db.password=INSERISCI_PASSWORD
